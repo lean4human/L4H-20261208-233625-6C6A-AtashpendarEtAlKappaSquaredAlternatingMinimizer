@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\kappa^2(x)=\\sum_{1\\le r,s\\le m}\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.",
+      "id": "equation-eleven",
+      "lean_fragment": "  ∑ r : Fin m, ∑ s : Fin m,\n    if x r = x s then\n      Nat.choose (r.val + s.val) r.val *\n        Nat.choose (2 * m - 2 - r.val - s.val) (m - 1 - r.val)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a^{(m)}$ be the length-$m$ prefix of $1010\\ldots$.",
+      "id": "alternating-word",
+      "lean_fragment": "def atashpendarAlternatingWord (m : ℕ) (r : Fin m) : Bool :=\n  decide (r.val % 2 = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $m\\ge 1$ and every binary word $x$ of length $m$, $\\kappa^2(a^{(m)})\\le \\kappa^2(x)$.",
+      "id": "universal-minimization",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → ∀ x : Fin m → Bool,\n    atashpendarKappaSquared (atashpendarAlternatingWord m) ≤ atashpendarKappaSquared x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-681c7e0cd4801f770fe89b0e00b5cea29198ba58",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the proposed alternating minimizer for every positive length using the exact sum in Equation (11).",
+      "credit": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan posed Conjecture IV.4 in arXiv:1807.11609v1, p. 7 (2018). Atashpendar restated it in his thesis in 2020. TrureTuring later formalized a strict counterexample at length 348.",
+      "motivation": "The positional autocorrelation coefficient counts the one-position overlaps of two embeddings of a binary word. Its word-dependent term controls leading variance differences for long uniform random inputs.",
+      "statement": "For a binary word $x=x_1\\cdots x_m$ of positive length, define its positional autocorrelation coefficient by\n$$\n\\kappa^2(x)=\\sum_{1\\le r,s\\le m}\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.\n$$\nThe indicator equals $1$ when $x_r=x_s$ and $0$ otherwise. Let $a^{(m)}$ be the length-$m$ prefix of $1010\\ldots$. The conjecture asserts that for every integer $m\\ge 1$ and every binary word $x$ of length $m$, $\\kappa^2(a^{(m)})\\le \\kappa^2(x)$.",
+      "title": "Atashpendar–Mestel–Roscoe–Ryan Conjecture IV.4 on alternating words and positional autocorrelation"
+    },
+    "zh": {
+      "contribution": "目标按公式 (11) 的双重求和写出原猜想，断言每个正长度的交替串使系数最小。",
+      "credit": "Arash Atashpendar、David Mestel、A. W. Roscoe 与 Peter Y. A. Ryan 于 2018 年在 arXiv:1807.11609v1 第 7 页提出猜想 IV.4。Atashpendar 于 2020 年在博士论文中重述。TrureTuring 后来形式化验证了长度为 348 的严格反例。",
+      "motivation": "位置自相关系数计数两份二进制子序列嵌入仅在一位重叠的方式。对长的均匀随机输入，系数中依赖于词的部分决定方差差的主项。",
+      "statement": "设 $x=x_1\\cdots x_m$ 是长度为正的二进制串。定义其位置自相关系数为\n$$\n\\kappa^2(x)=\\sum_{1\\le r,s\\le m}\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.\n$$\n其中 $x_r=x_s$ 时指示量为 $1$，否则为 $0$。令 $a^{(m)}$ 为 $1010\\ldots$ 的长度为 $m$ 的前缀。猜想断言，对每个整数 $m\\ge 1$ 和每个长度为 $m$ 的二进制串 $x$，均有 $\\kappa^2(a^{(m)})\\le \\kappa^2(x)$。",
+      "title": "Atashpendar、Mestel、Roscoe 与 Ryan 猜想 IV.4：交替二进制串的自相关系数最小化"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-233625-6C6A-AtashpendarEtAlKappaSquaredAlternatingMinimizer",
+  "review_scope": {
+    "boundary_cases": "Every positive length is included. The two natural subtractions are exact on Fin m, and m = 1 gives the single diagonal term. Ties are permitted.",
+    "correspondence": {
+      "conclusion": "The κ² of the length-m prefix of 1010… is at most the κ² of each competitor.",
+      "correspondence": "Shifting r and s down by one gives the two Nat.choose terms and retains bit equality. Even zero-based indices start the alternating word with 1. The weak inequality expresses minimization at each length.",
+      "definitions": "Equation (11) sums both interleaving binomial factors over ordered pairs of positions with matching bits. The target expresses it over zero-based indices.",
+      "hypotheses": "The comparison ranges over every positive m and every binary word of length m.",
+      "reviewer": "site-review-cccOHwEyEzV-qbHKkXjJummUr_1ANw44iN4P4AjSLwE",
+      "scope": "Conjecture IV.4 is the universal coefficient claim. Theorem IV.3 proves the maximum at constant words. Section V also asks separate questions about posterior Shannon entropy in asymptotic and finite settings.",
+      "source_statement": "arXiv:1807.11609v1, p. 7, Conjecture IV.4. The alternating subsequence of length m, i.e., x = 1010…, minimizes the autocorrelation coefficient κ²."
+    },
+    "dependencies": "The frozen target uses Mathlib finite sums and Nat.choose. The later refutation is AtashpendarKappaAlternatingRefutation.result at TrureTuring commit 28ebd83de70cc263bb273b1f5140cffafc25301c, lines 891–896.",
+    "domains": "Positive natural lengths, Fin m positions, Boolean letters and natural coefficients.",
+    "nonvacuity": "At every allowed m the alternating word itself is in the comparison class. At m = 348 direct evaluation of Equation (11) gives the strict reverse inequality for (011001)^58.",
+    "preparer": "site-publication-681c7e0cd4801f770fe89b0e00b5cea29198ba58",
+    "reviewer": "site-review-cccOHwEyEzV-qbHKkXjJummUr_1ANw44iN4P4AjSLwE",
+    "source_sha256": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d",
+    "target_digest": "13becc216f1441ebe6174a7541736bf0131558fe2bd21e72fd24e54ee9fd18c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arash Atashpendar",
+      "David Mestel",
+      "A. W. Roscoe",
+      "Peter Y. A. Ryan"
+    ],
+    "locator": "arXiv:1807.11609v1, Section IV-D, Conjecture IV.4, and Section IV-C, Equation (11), both on printed and PDF p. 7.",
+    "path": "README.md",
+    "prior_credit": "Atashpendar, Mestel, Roscoe and Ryan proposed the conjecture in 2018. Atashpendar restated it in Conjecture 6.3.3.1 of his thesis. At the cited revision, TrureTuring formalized a strict counterexample at length 348.",
+    "revision": "681c7e0cd4801f770fe89b0e00b5cea29198ba58",
+    "sha256": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d"
+  },
+  "source_digest": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d",
+  "sources": {
+    "README.md": {
+      "sha256": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Fintype.Basic\n\nopen scoped BigOperators\n\n/-- The positional autocorrelation coefficient in Equation (11), with zero-based indices. -/\ndef atashpendarKappaSquared {m : ℕ} (x : Fin m → Bool) : ℕ :=\n  ∑ r : Fin m, ∑ s : Fin m,\n    if x r = x s then\n      Nat.choose (r.val + s.val) r.val *\n        Nat.choose (2 * m - 2 - r.val - s.val) (m - 1 - r.val)\n    else 0\n\n/-- The length-m prefix of 1010…, with true representing 1. -/\ndef atashpendarAlternatingWord (m : ℕ) (r : Fin m) : Bool :=\n  decide (r.val % 2 = 0)\n\n/-- Atashpendar, Mestel, Roscoe and Ryan, Conjecture IV.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∀ x : Fin m → Bool,\n    atashpendarKappaSquared (atashpendarAlternatingWord m) ≤ atashpendarKappaSquared x\n",
+    "state": "preparing",
+    "target_digest": "13becc216f1441ebe6174a7541736bf0131558fe2bd21e72fd24e54ee9fd18c7"
+  },
+  "target_id": "proposition"
+}

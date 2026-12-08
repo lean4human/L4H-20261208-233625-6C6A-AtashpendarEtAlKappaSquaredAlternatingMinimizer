@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At either endpoint the zero binomial arguments are valid. At m = 1 the single diagonal term is 1.",
+      "clause": "equation-eleven",
+      "conclusion": "The sum computes the positional autocorrelation coefficient κ² of the word defined in Equation (11).",
+      "definitions": "With source indices r = i+1 and s = j+1, the binomial factors become choose(i+j,i) and choose(2m−2−i−j,m−1−i). The equality of bits selects exactly the source indicator.",
+      "dependencies": "Mathlib finite sums, natural binomial coefficients, and the standard finite type of positions.",
+      "hypotheses": "The word has positive length m and each index i or j is less than m, so the natural-number subtractions agree with integer subtraction.",
+      "nonvacuity": "Every positive length admits binary words, and every binary word of that length is represented by a function Fin m → Bool.",
+      "quantifiers": "Both indices independently range over all m positions, retaining diagonal terms and both orders of each off-diagonal pair.",
+      "scope_and_credit": "Equation (11) on p. 7 of the four-author 2018 preprint specializes the hidden-word coefficient to the binary setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The m = 1 permitted word begins with 1. The parity rule includes both odd and even lengths.",
+      "clause": "alternating-word",
+      "conclusion": "The function yields the requested prefix of 1010… for every positive m.",
+      "definitions": "Even zero-based indices return true for 1. Odd zero-based indices return false for 0.",
+      "dependencies": "Natural parity and the decidable equality test.",
+      "hypotheses": "The length is m and the positions are elements of Fin m.",
+      "nonvacuity": "The parity rule defines every bit of the candidate word. Complementing all bits preserves the indicator in Equation (11).",
+      "quantifiers": "One bit is defined at each position of the length-m word.",
+      "scope_and_credit": "Conjecture IV.4 explicitly uses 1010… in the fixed 2018 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 both words tie at coefficient 1. No uniqueness or minimal counterexample length is asserted by the source.",
+      "clause": "universal-minimization",
+      "conclusion": "The weak inequality asserts that the alternating word is a minimizer and permits ties.",
+      "definitions": "The left side evaluates the designated alternating word. The right side evaluates the arbitrary competitor.",
+      "dependencies": "The two target definitions above. The later Lean refutation cites TrureTuring at full commit 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "The sole length restriction is 1 ≤ m. Both words have length m.",
+      "nonvacuity": "All binary words of each positive length are included. The word (011001)^58 at length 348 gives a strict reverse inequality.",
+      "quantifiers": "All positive lengths and all binary words of the same length.",
+      "scope_and_credit": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan posed Conjecture IV.4 in 2018. Atashpendar restated it in thesis Conjecture 6.3.3.1. TrureTuring later formalized the counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ecba533cc78da617fdb608bf3c505ad427d965bafd47f94f07ed62a7752c58f8",
+  "repository": "lean4human/L4H-20261208-233625-6C6A-AtashpendarEtAlKappaSquaredAlternatingMinimizer",
+  "reviewer_operation": "site-review-cccOHwEyEzV-qbHKkXjJummUr_1ANw44iN4P4AjSLwE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed arXiv v1, including Equation (11) and Conjecture IV.4 on p. 7, and checked both publication languages, the original manuscript, and both Target.lean copies at 681c7e0cd4801f770fe89b0e00b5cea29198ba58. Fin m indexes all positions and Bool represents the full binary alphabet. Shifting from one-based positions preserves both binomial factors and the equality indicator for every allowed pair. The parity definition reproduces the stated prefix. The positive-length universal weak inequality matches the source minimization assertion, including ties. The named authors put it forward as a conjecture, and the thesis repeats it. The subsequent TrureTuring result gives a strict reversal at m = 348, also verified by direct one-based integer evaluation. I checked the separately numbered, fixed finite-entropy target from Section V and found distinct quantifiers and a distinct conclusion.",
+  "source_digest": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d",
+  "target_id": "proposition"
+}
