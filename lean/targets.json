@@ -24,6 +24,30 @@
           "value": "在长随机二进制串中，固定词的子序列嵌入次数的方差主项涉及这个系数。猜想为每个正长度提出了一个使该系数最小的串。"
         }
       },
+      "review": {
+        "boundary_cases": "Every positive length is included. The two natural subtractions are exact on Fin m, and m = 1 gives the single diagonal term. Ties are permitted.",
+        "correspondence": {
+          "conclusion": "The κ² of the length-m prefix of 1010… is at most the κ² of each competitor.",
+          "correspondence": "Shifting r and s down by one gives the two Nat.choose terms and retains bit equality. Even zero-based indices start the alternating word with 1. The weak inequality expresses minimization at each length.",
+          "definitions": "Equation (11) sums both interleaving binomial factors over ordered pairs of positions with matching bits. The target expresses it over zero-based indices.",
+          "hypotheses": "The comparison ranges over every positive m and every binary word of length m.",
+          "reviewer": "site-review-cccOHwEyEzV-qbHKkXjJummUr_1ANw44iN4P4AjSLwE",
+          "scope": "Conjecture IV.4 is the universal coefficient claim. Theorem IV.3 proves the maximum at constant words. Section V also asks separate questions about posterior Shannon entropy in asymptotic and finite settings.",
+          "source_statement": "arXiv:1807.11609v1, p. 7, Conjecture IV.4. The alternating subsequence of length m, i.e., x = 1010…, minimizes the autocorrelation coefficient κ²."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sums and Nat.choose. The later refutation is AtashpendarKappaAlternatingRefutation.result at TrureTuring commit 28ebd83de70cc263bb273b1f5140cffafc25301c, lines 891–896.",
+        "domains": "Positive natural lengths, Fin m positions, Boolean letters and natural coefficients.",
+        "evidence": {
+          "audit_sha256": "6861ae39cee6bdc73a49143ebe4e8e63efeab25370fbb8f04c0dd53f8301c34e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ecba533cc78da617fdb608bf3c505ad427d965bafd47f94f07ed62a7752c58f8"
+        },
+        "nonvacuity": "At every allowed m the alternating word itself is in the comparison class. At m = 348 direct evaluation of Equation (11) gives the strict reverse inequality for (011001)^58.",
+        "preparer": "site-publication-681c7e0cd4801f770fe89b0e00b5cea29198ba58",
+        "reviewer": "site-review-cccOHwEyEzV-qbHKkXjJummUr_1ANw44iN4P4AjSLwE",
+        "source_sha256": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d",
+        "target_digest": "13becc216f1441ebe6174a7541736bf0131558fe2bd21e72fd24e54ee9fd18c7"
+      },
       "source": {
         "authors": [
           "Arash Atashpendar",
@@ -37,7 +61,7 @@
         "revision": "681c7e0cd4801f770fe89b0e00b5cea29198ba58",
         "sha256": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13becc216f1441ebe6174a7541736bf0131558fe2bd21e72fd24e54ee9fd18c7"
     }
   }
