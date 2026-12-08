@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-233625-6C6A-AtashpendarEtAlKappaSquaredAlternatingMinimizer",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a binary word $x=x_1\\cdots x_m$ of positive length, define its positional autocorrelation coefficient by\n$$\n\\kappa^2(x)=\\sum_{1\\le r,s\\le m}\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.\n$$\nThe indicator equals $1$ when $x_r=x_s$ and $0$ otherwise. Let $a^{(m)}$ be the length-$m$ prefix of $1010\\ldots$. The conjecture asserts that for every integer $m\\ge 1$ and every binary word $x$ of length $m$, $\\kappa^2(a^{(m)})\\le \\kappa^2(x)$.",
+          "title": "Atashpendar–Mestel–Roscoe–Ryan Conjecture IV.4 on alternating words and positional autocorrelation",
+          "value": "The coefficient enters the leading variance term for the number of embeddings of a fixed word in a long random binary word. The conjecture proposes a minimizer of that coefficient at every positive length."
+        },
+        "zh": {
+          "statement": "设 $x=x_1\\cdots x_m$ 是长度为正的二进制串。定义其位置自相关系数为\n$$\n\\kappa^2(x)=\\sum_{1\\le r,s\\le m}\\binom{r+s-2}{r-1}\\binom{2m-r-s}{m-r}\\mathbf{1}_{\\{x_r=x_s\\}}.\n$$\n其中 $x_r=x_s$ 时指示量为 $1$，否则为 $0$。令 $a^{(m)}$ 为 $1010\\ldots$ 的长度为 $m$ 的前缀。猜想断言，对每个整数 $m\\ge 1$ 和每个长度为 $m$ 的二进制串 $x$，均有 $\\kappa^2(a^{(m)})\\le \\kappa^2(x)$。",
+          "title": "Atashpendar、Mestel、Roscoe 与 Ryan 猜想 IV.4：交替二进制串的自相关系数最小化",
+          "value": "在长随机二进制串中，固定词的子序列嵌入次数的方差主项涉及这个系数。猜想为每个正长度提出了一个使该系数最小的串。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arash Atashpendar",
+          "David Mestel",
+          "A. W. Roscoe",
+          "Peter Y. A. Ryan"
+        ],
+        "locator": "arXiv:1807.11609v1, Section IV-D, Conjecture IV.4, and Section IV-C, Equation (11), both on printed and PDF p. 7.",
+        "path": "README.md",
+        "prior_credit": "Atashpendar, Mestel, Roscoe and Ryan proposed the conjecture in 2018. Atashpendar restated it in Conjecture 6.3.3.1 of his thesis. At the cited revision, TrureTuring formalized a strict counterexample at length 348.",
+        "revision": "681c7e0cd4801f770fe89b0e00b5cea29198ba58",
+        "sha256": "28672d1ce0d47eea7d24c043d6d51a61f37b98f870644d2af4dc888097bfea1d"
+      },
+      "state": "preparing",
+      "target_digest": "13becc216f1441ebe6174a7541736bf0131558fe2bd21e72fd24e54ee9fd18c7"
+    }
+  }
 }
